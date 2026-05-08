@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Love 💕</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff758f;
+            --accent: #c9184a;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Animated Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--primary);
+            font-size: 20px;
+            animation: float 6s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: var(--accent);
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: #555;
+        }
+
+        /* Glass Card Style */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transform: translateY(0);
+            transition: 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+        }
+
+        /* Countdown Grid */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .count-box {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.2);
+        }
+
+        .count-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .count-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #777;
+        }
+
+        /* Gallery */
+        .photo-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            animation: zoomIn 0.8s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .caption {
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        button:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* Coupons */
+        .coupon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .coupon {
+            height: 150px;
+            background: white;
+            border: 3px dashed var(--primary);
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: 0.6s;
+        }
+
+        .coupon.revealed .overlay {
+            transform: rotateX(90deg);
+            opacity: 0;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(1.1);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="container">
+        <header>
+            <h1>💕 For My Love 💕</h1>
+            <p class="subtitle">Every second with you is a blessing</p>
+        </header>
+
+        <div class="card">
+            <h2>⏳ Our Love Journey ⏳</h2>
+            <div class="countdown-grid">
+                <div class="count-box"><span class="count-number" id="days">0</span><span
+                        class="count-label">Days</span></div>
+                <div class="count-box"><span class="count-number" id="hours">0</span><span
+                        class="count-label">Hours</span></div>
+                <div class="count-box"><span class="count-number" id="minutes">0</span><span
+                        class="count-label">Mins</span></div>
+                <div class="count-box"><span class="count-number" id="seconds">0</span><span
+                        class="count-label">Secs</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📸 Moments We Cherish 📸</h2>
+            <div class="photo-container">
+                <img src="pic2.jpg.jpg" class="slide active">
+                <img src="pic3.jpg.jpeg" class="slide">
+                <img src="pic4.jpg.jpeg" class="slide">
+                <div class="caption" id="captionText">"I knew from the moment we met..."</div>
+            </div>
+            <div class="controls">
+                <button onclick="moveSlide(-1)">← Prev</button>
+                <button onclick="moveSlide(1)">Next →</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>💝 Love Coupons 💝</h2>
+            <div class="coupon-grid">
+                <div class="coupon" onclick="reveal(this)">
+                    <div class="overlay">SCRATCH ME ✨</div>
+                    <p><b>Free Hug</b><br>Redeemable anytime!</p>
+                </div>
+                <div class="coupon" onclick="reveal(this)">
+                    <div class="overlay">SCRATCH ME ✨</div>
+                    <p><b>Ice Cream Date</b><br>On me! 🍦</p>
+                </div>
+                <div class="coupon" onclick="reveal(this)">
+                    <div class="overlay">SCRATCH ME ✨</div>
+                    <p><b>Movie Night</b><br>Your choice! 🎬</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Floating Hearts Logic
+        function createHeart() {
+            const container = document.getElementById('hearts');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+
+        // 2. Countdown Logic (Put your relationship start date here!)
+        const relationshipStart = new Date("2024-01-01T00:00:00");
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - relationshipStart;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = d;
+            document.getElementById('hours').innerText = h;
+            document.getElementById('minutes').innerText = m;
+            document.getElementById('seconds').innerText = s;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // 3. Gallery Logic
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const captions = [
+            "I knew from the moment we met...",
+            "Every date with you is an adventure.",
+            "You are the best thing that ever happened to me."
+        ];
+
+        function moveSlide(n) {
+            slides[slideIndex].classList.remove('active');
+            slideIndex = (slideIndex + n + slides.length) % slides.length;
+            slides[slideIndex].classList.add('active');
+            document.getElementById('captionText').innerText = captions[slideIndex];
+        }
+
+        // 4. Reveal Coupon
+        function reveal(el) {
+            el.classList.add('revealed');
+        }
+    </script>
+</body>
+
+</html>
